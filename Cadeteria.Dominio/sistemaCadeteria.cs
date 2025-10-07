@@ -1,6 +1,5 @@
 using System.Text.RegularExpressions;
-
-namespace sistemaCadeteria
+namespace Cadeteria.Dominio
 {
     public class Cadeteria
     {
@@ -88,13 +87,14 @@ namespace sistemaCadeteria
         {
             return listadoPedidos.Count();
         }
-        public void contarPedidosPorCadete()
+        public List<int> contarPedidosPorCadete()
         {
             List<int> listadoDeTotales = new List<int>();
             foreach (var cadete in listadoCadetes)
             {
                 listadoDeTotales.Add(GetPedidosDelCadete(cadete.Id).Count());
             }
+            return listadoDeTotales;
         }
         public int contarPedidosEntregados()
         {

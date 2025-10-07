@@ -1,10 +1,13 @@
 using System;
-using sistemaCadeteria;
+using System.Collections.Generic;
 
-public interface IaccesoADatos<T>
+namespace Cadeteria.AccesoADatos
 {
-    //T es el tipo de dato que sera especificado por la clase que la implemente
-    T GetArchivo(string nombreArchivo);
+    public interface IaccesoADatos<T>
+    {
+        //T es el tipo de dato que sera especificado por la clase que la implemente
+        T GetArchivo(string nombreArchivo);
+    }
 }
 
 /* esto esta mal pero es un ejemplo de como tenia pensado hacerlo antes de entender del todo las interfaces

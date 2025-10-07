@@ -1,0 +1,13 @@
+dotnet new sln
+dotnet new classlib -n Cadeteria.Dominio --framework net9.0 
+dotnet sln add Cadeteria.Dominio/Cadeteria.Dominio.csproj 
+paso a paso a seguir con cada proyecto, Cadeteria.consola y CadeteriaAccesoADatos
+
+ahora establezco las referencias
+dotnet add Cadeteria.AccesoADatos/Cadeteria.AccesoADatos.csproj reference Cadeteria.Dominio/Cadeteria.Dominio.csproj
+dotnet add Cadeteria.Consola/Cadeteria.Consola.csproj reference Cadeteria.Dominio/Cadeteria.Dominio.csproj
+
+muevo los .cs correspondientes a cada proyecto. logica de negocio a .dominio y logica de persistencia a .AccesoADatos
+cambio los nombres de los namespace al nombre del proyecto contenedor (namespace cadeteria.accesoADatos en manejoDeCSV por ejemplo)
+
+recordatorio de no llamar a un namespace como una clase u otro tipo de dato. igual se resuelve facil con alias 
