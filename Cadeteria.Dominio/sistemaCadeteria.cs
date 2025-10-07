@@ -1,4 +1,6 @@
 using System.Text.RegularExpressions;
+using Cadeteria.AccesoADatos;
+
 namespace Cadeteria.Dominio
 {
     public class Cadeteria
@@ -17,7 +19,7 @@ namespace Cadeteria.Dominio
             this.Telefono = telefono;
         }
         public void GetCadetesJSON()
-        {
+        { // renombro para evitar el error variable 'manejoDeJSON' no se puede usar con argumentos de tipoCS0307
             var manejoDeJSON = new manejoDeJSON<List<Cadete>>();
             listadoCadetes = manejoDeJSON.GetArchivo("cadetes.json");
         }
@@ -43,7 +45,7 @@ namespace Cadeteria.Dominio
         {
             foreach (var campo in filas)
             {
-                agregarPediodo(campo);
+                agregarPedido(campo);
             }
         }
         public List<string[]> GetDatosCadetes()
@@ -109,7 +111,7 @@ namespace Cadeteria.Dominio
             }
             return listadoDatosPedidos;
         } //puro interfaz, se modifica este metodo
-        public void agregarPediodo(string[] campo)
+        public void agregarPedido(string[] campo)
         {
             int.TryParse(campo[0], out int id);
             Pedido pedido = new Pedido(id, campo[1], EstadoPedido.PendienteDeEntrega);
@@ -134,7 +136,7 @@ namespace Cadeteria.Dominio
         }
         public List<string[]> GetPedidosDelCadete(int idCadete) //antes recibia un Cadete y devolvia un list<Pedido>
         {
-            Cadete cadeteBuscado = listadoCadetes.Find(cadete => cadete.Id == idCadete);
+            Cadete? cadeteBuscado = listadoCadetes.Find(cadete => cadete.Id == idCadete);
             var listadoPedidosDelCadete = listadoPedidos.Where(pedido => pedido.Cadete == cadeteBuscado).ToList();
             var arrayPedidosDelCadete = new List<string[]>();
             foreach (var pedido in listadoPedidosDelCadete)
@@ -215,9 +217,9 @@ namespace Cadeteria.Dominio
         public string[] verDatosClientes()
         {
             // Console.WriteLine($"Nombre: {Cliente.Nombre}\nTelefono: {Cliente.Telefono} \nReferencias de la direccion: {Cliente.DatosReferenciasDireccion}"); UI
-            return [cliente.Nombre, cliente.Telefono, cliente.DatosReferenciasDireccion];
+            return [cliente.Nombre, cliente.Telefono, cliente.Direccion, cliente.DatosReferenciasDireccion];
         }
-        public string[] GetDatosPedido() //anteriormente mostraPedido, es mas correcto el nuevo termino
+        public string[] GetDatosPedido() //anteriormente mostrarPedido, es mas correcto el nuevo termino
         {
             // Console.WriteLine($"--- Pedido ID: {Id} ---");
             // Console.WriteLine($"Observación: {Observacion}");

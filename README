@@ -1,8 +1,12 @@
 dotnet new sln
 dotnet new classlib -n Cadeteria.Dominio --framework net9.0 
-dotnet sln add Cadeteria.Dominio/Cadeteria.Dominio.csproj 
 paso a paso a seguir con cada proyecto, Cadeteria.consola y CadeteriaAccesoADatos
+**correacion, Cadeteria.consola se crea con dotnet new console -n Cadeteria.Consola
+**dotnet sln remove Cadeteria.Consola/Cadeteria.Consola.csproj se remueve el proy de la sln
 
+-->
+
+dotnet sln add Cadeteria.Dominio/Cadeteria.Dominio.csproj (esto si igual para todos)
 ahora establezco las referencias
 dotnet add Cadeteria.AccesoADatos/Cadeteria.AccesoADatos.csproj reference Cadeteria.Dominio/Cadeteria.Dominio.csproj
 dotnet add Cadeteria.Consola/Cadeteria.Consola.csproj reference Cadeteria.Dominio/Cadeteria.Dominio.csproj
